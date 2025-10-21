@@ -1527,13 +1527,11 @@ def _build_simple_row(padded_cells, rowfmt):
 
 
 def _build_row(padded_cells, colwidths, colaligns, rowfmt):
-    "Return a string which represents a row of data cells."
-    if not rowfmt:
-        return None
-    if hasattr(rowfmt, "__call__"):
-        return rowfmt(padded_cells, colwidths, colaligns)
+    """Return a string which represents a row of data cells."""
+    if callable(rowfmt):
+        return rowfmt(padded_cells)
     else:
-        return _build_simple_row(padded_cells, rowfmt)
+        return rowfmt.format(*padded_cells)
 
 
 def _append_basic_row(lines, padded_cells, colwidths, colaligns, rowfmt):
