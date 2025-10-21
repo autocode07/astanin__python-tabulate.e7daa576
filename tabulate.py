@@ -679,7 +679,7 @@ def _padright(width, s):
 def _padboth(width, s):
     """Center string.
 
-    >>> _padboth(6, '\u044f\u0439\u0446\u0430') == ' \u044f\u0439\u0446\u0430 '
+    >>> _padboth(6, 'яйца') == ' яйца '
     True
 
     """
