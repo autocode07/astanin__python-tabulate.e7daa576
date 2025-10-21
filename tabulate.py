@@ -1521,9 +1521,10 @@ def _pad_row(cells, padding):
 
 
 def _build_simple_row(padded_cells, rowfmt):
-    "Format row according to DataRow format without padding."
-    begin, sep, end = rowfmt
-    return (begin + sep.join(padded_cells) + end).rstrip()
+    """Format row according to DataRow format without padding."""
+    if not padded_cells:
+        return rowfmt.begin + rowfmt.end
+    return rowfmt.begin + rowfmt.sep.join(padded_cells) + rowfmt.end
 
 
 def _build_row(padded_cells, colwidths, colaligns, rowfmt):
