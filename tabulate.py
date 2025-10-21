@@ -1714,12 +1714,8 @@ def _main():
 
 
 def _pprint_file(fobject, headers, tablefmt, sep, floatfmt, file, colalign):
-    rows = fobject.readlines()
-    table = [re.split(sep, r.rstrip()) for r in rows if r.strip()]
-    print(
-        tabulate(table, headers, tablefmt, floatfmt=floatfmt, colalign=colalign),
-        file=file,
-    )
+    """TODO: Implement this function"""
+    pass
 
 
 if __name__ == "__main__":
